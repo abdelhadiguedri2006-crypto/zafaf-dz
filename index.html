@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zafaf DZ</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1F0;--ink:#14262B;--mut:#5C6E72;--line:#D3DBDA;--main:#0F5C5C;--booked:#7A2E5B;--gold:#B8892E;--bad:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif}
+header{background:var(--main);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;z-index:5}
+header b{font-size:20px;letter-spacing:.5px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 100px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:14px 0;border:0;background:none;font:inherit;color:var(--mut);cursor:pointer}
+nav button.on{color:var(--main);font-weight:700;box-shadow:inset 0 -3px var(--main)}
+.lnk{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 4px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;margin:4px 0 12px;color:var(--ink)}
+label{display:block;color:var(--mut);font-size:14px}
+.btn,.btn2,.btn3{display:block;width:100%;padding:13px;border-radius:10px;font:inherit;font-weight:700;margin-top:8px;cursor:pointer;border:1px solid var(--main)}
+.btn{background:var(--main);color:#fff}.btn2{background:#fff;color:var(--main)}.btn3{background:#fff;color:var(--bad);border-color:var(--bad)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.auth{max-width:380px;margin:12vh auto;padding:0 20px;text-align:center}
+.auth h1{margin:0;color:var(--main);font-size:34px}.auth p{color:var(--mut);margin:4px 0 24px}.auth a{display:block;margin-top:16px;color:var(--main)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mh b{font-size:18px}.mh .lnk{color:var(--main)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dn{text-align:center;color:var(--mut);font-size:13px}
+.day{aspect-ratio:1;border:1px solid var(--line);background:#fff;border-radius:10px;font:inherit;cursor:pointer;color:var(--ink)}
+.day.bk{background:var(--booked);color:#fff;border-color:var(--booked);font-weight:700}
+.day.td{outline:2px solid var(--gold)}
+.lg{display:flex;gap:16px;margin:14px 0;font-size:14px;color:var(--mut)}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;border:1px solid var(--line);background:#fff}
+.lg i.b{background:var(--booked);border-color:var(--booked)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;cursor:pointer}
+.item small{display:block;color:var(--mut)}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.tag.warn{background:#F6E7C8;color:#6B4B0B}.tag.ok{background:#D8EBE5;color:#0B4A3C}
+.kv,.kv2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kv2{grid-template-columns:1fr 1fr}
+.kv>div,.kv2>div{background:var(--bg);border-radius:10px;padding:10px}
+.kv2>div{background:#fff;border:1px solid var(--line)}
+.kv span,.kv2 span{display:block;color:var(--mut);font-size:13px}.kv b{font-size:15px}.kv2 b{font-size:20px}
+.warn{color:#8A5A00}.mut{color:var(--mut)}
+.pay{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+h2{margin:0 0 4px}h3{margin:18px 0 4px;font-size:16px}
+#md{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:flex-end;justify-content:center}
+#md.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px}
+#ts{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;z-index:30;display:none;max-width:90%}
+@media (prefers-reduced-motion:no-preference){.day{transition:transform .1s}.day:active{transform:scale(.94)}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="md"></div><div id="ts"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const sb=supabase.createClient('https://fagvtwjelogunbstmkyi.supabase.co','sb_publishable_tjEoZxdsjqmsEcTkemN1eQ_fCW01DLO');
+const $=s=>document.querySelector(s);
+const S={user:null,b:[],p:[],m:new Date(),tab:'cal',year:new Date().getFullYear(),signup:false};
+const pad=n=>String(n).padStart(2,'0');
+const iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Math.round(n).toLocaleString('fr-FR')+' دج';
+const fdate=d=>new Date(d+'T00:00').toLocaleDateString('ar-DZ-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const paid=id=>S.p.filter(x=>x.booking_id===id).reduce((a,x)=>a+Number(x.amount),0);
+const active=()=>S.b.filter(x=>x.status==='confirmed');
+let tt;function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3200)}
+function modal(h){$('#md').innerHTML=`<div class="sheet">${h}</div>`;$('#md').className='open'}
+function closeM(){$('#md').className=''}
+$('#md').addEventListener('click',e=>{if(e.target.id==='md')closeM()});
+
+function authView(){$('#app').innerHTML=`<div class="auth"><h1>Zafaf DZ</h1><p>إدارة حجوزات قاعة الحفلات</p>
+<input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email"><input id="pw" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)">
+<button class="btn" onclick="doAuth()">${S.signup?'إنشاء حساب':'دخول'}</button>
+<a href="#" onclick="S.signup=!S.signup;authView();return false">${S.signup?'لدي حساب بالفعل':'إنشاء حساب جديد'}</a></div>`}
+async function doAuth(){const email=$('#em').value.trim(),password=$('#pw').value;
+if(!email||password.length<6)return toast('أدخل البريد وكلمة مرور من 6 أحرف على الأقل');
+const r=S.signup?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+if(r.error)return toast(r.error.message.includes('Invalid')?'البريد أو كلمة المرور غير صحيحة':'تعذّر الدخول: '+r.error.message);
+if(!r.data.session)toast('تحقق من بريدك الإلكتروني لتأكيد الحساب')}
+
+async function load(){
+const [b,p]=await Promise.all([sb.from('bookings').select('*').order('wedding_date'),sb.from('payments').select('*').order('paid_on')]);
+if(b.error||p.error)return toast('تعذّر تحميل البيانات، تحقق من الاتصال');
+S.b=b.data;S.p=p.data;render()}
+
+function render(){if(!S.user)return authView();
+$('#app').innerHTML=`<header><b>Zafaf DZ</b><button class="lnk" onclick="sb.auth.signOut()">خروج</button></header>
+<main>${S.tab==='cal'?cal():S.tab==='list'?list():sum()}</main>
+<nav>${[['cal','التقويم'],['list','الحجوزات'],['sum','الملخص']].map(([k,t])=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';render()">${t}</button>`).join('')}</nav>`}
+
+function mv(n){S.m=new Date(S.m.getFullYear(),S.m.getMonth()+n,1);render()}
+function cal(){const y=S.m.getFullYear(),m=S.m.getMonth(),first=(new Date(y,m,1).getDay()+1)%7,days=new Date(y,m+1,0).getDate();
+const map={};active().forEach(b=>map[b.wedding_date]=b);
+const now=new Date(),today=iso(now.getFullYear(),now.getMonth(),now.getDate());
+let c='';for(let i=0;i<first;i++)c+='<i></i>';
+for(let d=1;d<=days;d++){const k=iso(y,m,d),b=map[k];
+c+=`<button class="day ${b?'bk':''} ${k===today?'td':''}" onclick="${b?`showB('${b.id}')`:`newB('${k}')`}">${d}</button>`}
+const n=active().filter(b=>b.wedding_date.startsWith(`${y}-${pad(m+1)}`)).length;
+return `<div class="mh"><button class="lnk" onclick="mv(-1)">السابق</button><b>${S.m.toLocaleDateString('ar-DZ-u-nu-latn',{month:'long',year:'numeric'})}</b><button class="lnk" onclick="mv(1)">التالي</button></div>
+<div class="g">${['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'].map(x=>`<div class="dn">${x}</div>`).join('')}${c}</div>
+<div class="lg"><span><i class="b"></i>محجوز</span><span><i></i>متاح</span><span>${n} حجز هذا الشهر</span></div>
+<button class="btn" onclick="newB()">+ حجز جديد</button>`}
+
+function years(){const s=new Set([new Date().getFullYear(),S.year]);S.b.forEach(b=>s.add(+b.wedding_date.slice(0,4)));return [...s].sort()}
+function ysel(){return `<select onchange="S.year=+this.value;render()">${years().map(y=>`<option ${y===S.year?'selected':''}>${y}</option>`).join('')}</select>`}
+
+function list(){const bs=active().filter(b=>b.wedding_date.startsWith(String(S.year)));
+return ysel()+`<button class="btn" onclick="newB()">+ حجز جديد</button>`+(bs.length?bs.map(b=>{const r=b.total_price-paid(b.id);
+return `<div class="item" onclick="showB('${b.id}')"><div><b>${esc(b.client_name)}</b><small>${fdate(b.wedding_date)}</small></div><span class="tag ${r>0?'warn':'ok'}">${r>0?'متبقي '+money(r):'مدفوع بالكامل'}</span></div>`}).join(''):'<p class="mut">لا توجد حجوزات في هذه السنة. اضغط «حجز جديد» لإضافة أول حجز.</p>')}
+
+function sum(){const bs=active().filter(b=>b.wedding_date.startsWith(String(S.year))),tot=bs.reduce((a,b)=>a+Number(b.total_price),0),got=bs.reduce((a,b)=>a+paid(b.id),0);
+return ysel()+`<div class="kv2"><div><span>عدد الأعراس</span><b>${bs.length}</b></div><div><span>إجمالي المداخيل</span><b>${money(tot)}</b></div><div><span>المقبوض</span><b>${money(got)}</b></div><div><span>المتبقي للتحصيل</span><b class="warn">${money(tot-got)}</b></div></div>`}
+
+function newB(date=''){modal(`<h2>حجز جديد</h2>
+<label>تاريخ العرس<input id="f_d" type="date" value="${date}"></label>
+<label>اسم صاحب الحجز<input id="f_n"></label>
+<label>الهاتف<input id="f_p" type="tel" inputmode="tel"></label>
+<label>السعر الكلي (دج)<input id="f_t" type="number" inputmode="numeric"></label>
+<label>العربون المدفوع (دج)<input id="f_a" type="number" inputmode="numeric"></label>
+<label>ملاحظات<textarea id="f_o" rows="2"></textarea></label>
+<button class="btn" onclick="saveB()">حفظ الحجز</button><button class="btn2" onclick="closeM()">إلغاء</button>`)}
+async function saveB(){const wedding_date=$('#f_d').value,client_name=$('#f_n').value.trim();
+if(!wedding_date||!client_name)return toast('أدخل تاريخ العرس واسم صاحب الحجز');
+const total=+$('#f_t').value||0,dep=+$('#f_a').value||0;
+if(dep>total)return toast('العربون أكبر من السعر الكلي');
+const {data,error}=await sb.from('bookings').insert({wedding_date,client_name,phone:$('#f_p').value.trim()||null,total_price:total,notes:$('#f_o').value.trim()||null}).select().single();
+if(error)return toast(error.code==='23505'?'هذا التاريخ محجوز مسبقًا':'تعذّر حفظ الحجز');
+if(dep>0){const r=await sb.from('payments').insert({booking_id:data.id,amount:dep,kind:'deposit'});if(r.error)toast('حُفظ الحجز لكن تعذّر حفظ العربون')}
+closeM();toast('تم حفظ الحجز');load()}
+
+function showB(id){const b=S.b.find(x=>x.id===id),ps=S.p.filter(x=>x.booking_id===id),pd=paid(id),rest=b.total_price-pd,K={deposit:'عربون',installment:'قسط',final:'تسوية'};
+modal(`<h2>${esc(b.client_name)}</h2><p class="mut">${fdate(b.wedding_date)}${b.phone?` — <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`:''}</p>
+<div class="kv"><div><span>السعر الكلي</span><b>${money(b.total_price)}</b></div><div><span>المدفوع</span><b>${money(pd)}</b></div><div><span>المتبقي</span><b class="${rest>0?'warn':''}">${money(rest)}</b></div></div>
+${b.notes?`<p>${esc(b.notes)}</p>`:''}
+<h3>الدفعات</h3>${ps.length?ps.map(x=>`<div class="pay"><span>${K[x.kind]} — ${fdate(x.paid_on)}</span><b>${money(x.amount)}</b></div>`).join(''):'<p class="mut">لا توجد دفعات بعد.</p>'}
+<h3>إضافة دفعة</h3><div class="row"><input id="pa" type="number" inputmode="numeric" placeholder="المبلغ"><select id="pk"><option value="installment">قسط</option><option value="final">تسوية</option><option value="deposit">عربون</option></select></div>
+<button class="btn" onclick="addP('${id}')">حفظ الدفعة</button>
+<button class="btn3" onclick="cancelB('${id}')">إلغاء الحجز وتحرير التاريخ</button>
+<button class="btn2" onclick="closeM()">إغلاق</button>`)}
+async function addP(id){const b=S.b.find(x=>x.id===id),amount=+$('#pa').value;
+if(!(amount>0))return toast('أدخل مبلغًا صحيحًا');
+if(amount>b.total_price-paid(id))return toast('المبلغ أكبر من المتبقي');
+const r=await sb.from('payments').insert({booking_id:id,amount,kind:$('#pk').value});
+if(r.error)return toast('تعذّر حفظ الدفعة');
+await load();toast('تم حفظ الدفعة');showB(id)}
+async function cancelB(id){if(!confirm('هل تريد إلغاء هذا الحجز وتحرير التاريخ؟'))return;
+const r=await sb.from('bookings').update({status:'cancelled'}).eq('id',id);
+if(r.error)return toast('تعذّر إلغاء الحجز');
+closeM();toast('تم إلغاء الحجز');load()}
+
+sb.auth.onAuthStateChange((_e,s)=>{S.user=s?.user||null;S.user?load():render()});
+</script>
+</body>
+</html>
