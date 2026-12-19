@@ -77,61 +77,101 @@ h2{margin:0 0 4px}h3{margin:18px 0 4px;font-size:16px}
 <div id="app"></div><div id="md"></div><div id="ts"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script>
-(function(){const c=document.createElement('canvas');c.id='stars';document.body.prepend(c);
-const x=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h,st=[];
-function size(){const d=devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
-st=Array.from({length:Math.round(w*h/6500)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+.3,v:Math.random()*.15+.03,p:Math.random()*6.28,s:Math.random()*.02+.005}))}
-function draw(){x.clearRect(0,0,w,h);for(const s of st){s.p+=s.s;s.y-=s.v;if(s.y<-2){s.y=h+2;s.x=Math.random()*w}
-x.globalAlpha=.35+.55*Math.abs(Math.sin(s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}
-if(!R)requestAnimationFrame(draw)}
-addEventListener('resize',size);size();draw()})();
+const sb=supabase.createClient('https://fagvtwjelogunbstmkyi.supabase.co','sb_publishable_tjEoZxdsjqmsEcTkemN1eQ_fCW01DLO');
+const $=s=>document.querySelector(s);
+const S={user:null,b:[],p:[],m:new Date(),tab:'cal',year:new Date().getFullYear(),signup:false};
+const pad=n=>String(n).padStart(2,'0');
+const iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Math.round(n).toLocaleString('fr-FR')+' دج';
+const fdate=d=>new Date(d+'T00:00').toLocaleDateString('ar-DZ-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const paid=id=>S.p.filter(x=>x.booking_id===id).reduce((a,x)=>a+Number(x.amount),0);
+const active=()=>S.b.filter(x=>x.status==='confirmed');
+let tt;function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',6000)}
+function modal(h){$('#md').innerHTML=`<div class="sheet">${h}</div>`;$('#md').className='open'}
+function closeM(){$('#md').className=''}
+$('#md').addEventListener('click',e=>{if(e.target.id==='md')closeM()});
 
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.item');if(!b)return;
-const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),p=document.createElement('span');p.className='rp';
-p.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(p);setTimeout(()=>p.remove(),600)});
-
-function authView(){const su=S.signup;$('#app').innerHTML=`<div class="auth"><div class="logo">✦</div><h1>Zafaf DZ</h1><p>أدر حجوزات قاعتك بكل سهولة</p>
-<div class="seg"><button class="${su?'':'on'}" onclick="setMode(false)">دخول</button><button class="${su?'on':''}" onclick="setMode(true)">حساب جديد</button></div>
-<input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
-<div class="pwr"><input id="pw" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="${su?'new-password':'current-password'}"><button class="eye" type="button" onclick="const i=$('#pw');i.type=i.type==='password'?'text':'password'">👁</button></div>
-<button id="go" class="btn" onclick="doAuth()">${su?'إنشاء الحساب':'دخول'}</button></div>`;
-$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth()})}
-function setMode(v){const e=$('#em').value;S.signup=v;authView();$('#em').value=e}
-async function doAuth(){const email=$('#em').value.trim(),password=$('#pw').value,b=$('#go');
+function authView(){$('#app').innerHTML=`<div class="auth"><h1>Zafaf DZ</h1><p>إدارة حجوزات قاعة الحفلات</p>
+<input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email"><input id="pw" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)">
+<button class="btn" onclick="doAuth()">${S.signup?'إنشاء حساب':'دخول'}</button>
+<a href="#" onclick="S.signup=!S.signup;authView();return false">${S.signup?'لدي حساب بالفعل':'إنشاء حساب جديد'}</a></div>`}
+async function doAuth(){const email=$('#em').value.trim(),password=$('#pw').value;
 if(!email||password.length<6)return toast('أدخل البريد وكلمة مرور من 6 أحرف على الأقل');
-const t=b.textContent;b.disabled=true;b.textContent='جارٍ المعالجة…';
 const r=S.signup?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
-b.disabled=false;b.textContent=t;
 if(r.error)return toast(r.error.message.includes('Invalid')?'البريد أو كلمة المرور غير صحيحة':'تعذّر الدخول: '+r.error.message);
 if(!r.data.session)toast('تحقق من بريدك الإلكتروني لتأكيد الحساب')}
 
-function newB(date='',b=null){S.edit=b?b.id:null;
-modal(`<h2>${b?'تعديل الحجز':'حجز جديد'}</h2>
-<label>تاريخ العرس<input id="f_d" type="date" value="${b?b.wedding_date:date}"></label>
-<label>اسم صاحب الحجز<input id="f_n" value="${b?esc(b.client_name):''}"></label>
-<label>الهاتف<input id="f_p" type="tel" inputmode="tel" value="${b?esc(b.phone||''):''}"></label>
-<label>السعر الكلي (دج)<input id="f_t" type="number" inputmode="numeric" value="${b?b.total_price:''}"></label>
-${b?'':'<label>العربون المدفوع (دج)<input id="f_a" type="number" inputmode="numeric"></label>'}
-<label>ملاحظات<textarea id="f_o" rows="2">${b?esc(b.notes||''):''}</textarea></label>
-<button class="btn" onclick="saveB()">${b?'حفظ التعديل':'حفظ الحجز'}</button><button class="btn2" onclick="closeM()">إلغاء</button>`)}
+async function load(){
+const [b,p]=await Promise.all([sb.from('bookings').select('*').order('wedding_date'),sb.from('payments').select('*').order('paid_on')]);
+if(b.error||p.error){const e=b.error||p.error;toast('تعذّر تحميل البيانات: '+(e.message||'خطأ غير معروف'));render();return}
+S.b=b.data;S.p=p.data;render()}
+
+function render(){if(!S.user)return authView();
+$('#app').innerHTML=`<header><b>Zafaf DZ</b><button class="lnk" onclick="sb.auth.signOut()">خروج</button></header>
+<main>${S.tab==='cal'?cal():S.tab==='list'?list():sum()}</main>
+<nav>${[['cal','التقويم'],['list','الحجوزات'],['sum','الملخص']].map(([k,t])=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';render()">${t}</button>`).join('')}</nav>`}
+
+function mv(n){S.m=new Date(S.m.getFullYear(),S.m.getMonth()+n,1);render()}
+function cal(){const y=S.m.getFullYear(),m=S.m.getMonth(),first=(new Date(y,m,1).getDay()+1)%7,days=new Date(y,m+1,0).getDate();
+const map={};active().forEach(b=>map[b.wedding_date]=b);
+const now=new Date(),today=iso(now.getFullYear(),now.getMonth(),now.getDate());
+let c='';for(let i=0;i<first;i++)c+='<i></i>';
+for(let d=1;d<=days;d++){const k=iso(y,m,d),b=map[k];
+c+=`<button class="day ${b?'bk':''} ${k===today?'td':''}" onclick="${b?`showB('${b.id}')`:`newB('${k}')`}">${d}</button>`}
+const n=active().filter(b=>b.wedding_date.startsWith(`${y}-${pad(m+1)}`)).length;
+return `<div class="mh"><button class="lnk" onclick="mv(-1)">السابق</button><b>${S.m.toLocaleDateString('ar-DZ-u-nu-latn',{month:'long',year:'numeric'})}</b><button class="lnk" onclick="mv(1)">التالي</button></div>
+<div class="g">${['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'].map(x=>`<div class="dn">${x}</div>`).join('')}${c}</div>
+<div class="lg"><span><i class="b"></i>محجوز</span><span><i></i>متاح</span><span>${n} حجز هذا الشهر</span></div>
+<button class="btn" onclick="newB()">+ حجز جديد</button>`}
+
+function years(){const s=new Set([new Date().getFullYear(),S.year]);S.b.forEach(b=>s.add(+b.wedding_date.slice(0,4)));return [...s].sort()}
+function ysel(){return `<select onchange="S.year=+this.value;render()">${years().map(y=>`<option ${y===S.year?'selected':''}>${y}</option>`).join('')}</select>`}
+
+function list(){const bs=active().filter(b=>b.wedding_date.startsWith(String(S.year)));
+return ysel()+`<button class="btn" onclick="newB()">+ حجز جديد</button>`+(bs.length?bs.map(b=>{const r=b.total_price-paid(b.id);
+return `<div class="item" onclick="showB('${b.id}')"><div><b>${esc(b.client_name)}</b><small>${fdate(b.wedding_date)}</small></div><span class="tag ${r>0?'warn':'ok'}">${r>0?'متبقي '+money(r):'مدفوع بالكامل'}</span></div>`}).join(''):'<p class="mut">لا توجد حجوزات في هذه السنة. اضغط «حجز جديد» لإضافة أول حجز.</p>')}
+
+function sum(){const bs=active().filter(b=>b.wedding_date.startsWith(String(S.year))),tot=bs.reduce((a,b)=>a+Number(b.total_price),0),got=bs.reduce((a,b)=>a+paid(b.id),0);
+return ysel()+`<div class="kv2"><div><span>عدد الأعراس</span><b>${bs.length}</b></div><div><span>إجمالي المداخيل</span><b>${money(tot)}</b></div><div><span>المقبوض</span><b>${money(got)}</b></div><div><span>المتبقي للتحصيل</span><b class="warn">${money(tot-got)}</b></div></div>`}
+function newB(date=''){modal(`<h2>حجز جديد</h2>
+<label>تاريخ العرس<input id="f_d" type="date" value="${date}"></label>
+<label>اسم صاحب الحجز<input id="f_n"></label>
+<label>الهاتف<input id="f_p" type="tel" inputmode="tel"></label>
+<label>السعر الكلي (دج)<input id="f_t" type="number" inputmode="numeric"></label>
+<label>العربون المدفوع (دج)<input id="f_a" type="number" inputmode="numeric"></label>
+<label>ملاحظات<textarea id="f_o" rows="2"></textarea></label>
+<button class="btn" onclick="saveB()">حفظ الحجز</button><button class="btn2" onclick="closeM()">إلغاء</button>`)}
 async function saveB(){const wedding_date=$('#f_d').value,client_name=$('#f_n').value.trim();
 if(!wedding_date||!client_name)return toast('أدخل تاريخ العرس واسم صاحب الحجز');
-const total=+$('#f_t').value||0,dep=$('#f_a')?+$('#f_a').value||0:0;
-const row={wedding_date,client_name,phone:$('#f_p').value.trim()||null,total_price:total,notes:$('#f_o').value.trim()||null};
-if(S.edit){if(total<paid(S.edit))return toast('السعر الكلي أقل من المبلغ المدفوع');
-const u=await sb.from('bookings').update(row).eq('id',S.edit);
-if(u.error)return toast(u.error.code==='23505'?'هذا التاريخ محجوز مسبقًا':'تعذّر حفظ التعديل: '+u.error.message);
-S.edit=null;closeM();toast('تم حفظ التعديل');return load()}
+const total=+$('#f_t').value||0,dep=+$('#f_a').value||0;
 if(dep>total)return toast('العربون أكبر من السعر الكلي');
-const {data,error}=await sb.from('bookings').insert(row).select().single();
+const {data,error}=await sb.from('bookings').insert({wedding_date,client_name,phone:$('#f_p').value.trim()||null,total_price:total,notes:$('#f_o').value.trim()||null}).select().single();
 if(error)return toast(error.code==='23505'?'هذا التاريخ محجوز مسبقًا':'تعذّر حفظ الحجز: '+error.message);
 if(dep>0){const r=await sb.from('payments').insert({booking_id:data.id,amount:dep,kind:'deposit'});if(r.error)toast('حُفظ الحجز لكن تعذّر حفظ العربون: '+r.error.message)}
 closeM();toast('تم حفظ الحجز');load()}
-function editB(id){newB('',S.b.find(x=>x.id===id))}
-const _showB=showB;
-showB=function(id){_showB(id);const e=$('.sheet .btn3');if(e)e.insertAdjacentHTML('beforebegin',`<button class="btn2" onclick="editB('${id}')">تعديل الحجز</button>`)};
 
-setTimeout(()=>{S.user?load():render()},0);
+function showB(id){const b=S.b.find(x=>x.id===id),ps=S.p.filter(x=>x.booking_id===id),pd=paid(id),rest=b.total_price-pd,K={deposit:'عربون',installment:'قسط',final:'تسوية'};
+modal(`<h2>${esc(b.client_name)}</h2><p class="mut">${fdate(b.wedding_date)}${b.phone?` — <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`:''}</p>
+<div class="kv"><div><span>السعر الكلي</span><b>${money(b.total_price)}</b></div><div><span>المدفوع</span><b>${money(pd)}</b></div><div><span>المتبقي</span><b class="${rest>0?'warn':''}">${money(rest)}</b></div></div>
+${b.notes?`<p>${esc(b.notes)}</p>`:''}
+<h3>الدفعات</h3>${ps.length?ps.map(x=>`<div class="pay"><span>${K[x.kind]} — ${fdate(x.paid_on)}</span><b>${money(x.amount)}</b></div>`).join(''):'<p class="mut">لا توجد دفعات بعد.</p>'}
+<h3>إضافة دفعة</h3><div class="row"><input id="pa" type="number" inputmode="numeric" placeholder="المبلغ"><select id="pk"><option value="installment">قسط</option><option value="final">تسوية</option><option value="deposit">عربون</option></select></div>
+<button class="btn" onclick="addP('${id}')">حفظ الدفعة</button>
+<button class="btn3" onclick="cancelB('${id}')">إلغاء الحجز وتحرير التاريخ</button>
+<button class="btn2" onclick="closeM()">إغلاق</button>`)}
+async function addP(id){const b=S.b.find(x=>x.id===id),amount=+$('#pa').value;
+if(!(amount>0))return toast('أدخل مبلغًا صحيحًا');
+if(amount>b.total_price-paid(id))return toast('المبلغ أكبر من المتبقي');
+const r=await sb.from('payments').insert({booking_id:id,amount,kind:$('#pk').value});
+if(r.error)return toast('تعذّر حفظ الدفعة: '+r.error.message);
+await load();toast('تم حفظ الدفعة');showB(id)}
+async function cancelB(id){if(!confirm('هل تريد إلغاء هذا الحجز وتحرير التاريخ؟'))return;
+const r=await sb.from('bookings').update({status:'cancelled'}).eq('id',id);
+if(r.error)return toast('تعذّر إلغاء الحجز');
+closeM();toast('تم إلغاء الحجز');load()}
+
+sb.auth.onAuthStateChange((_e,s)=>{S.user=s?.user||null;setTimeout(()=>S.user?load():render(),0)});
 <script> 
 </body>
 </html>
