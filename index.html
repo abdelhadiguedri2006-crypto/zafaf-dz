@@ -138,8 +138,7 @@ function sum(){const yr=String(S.year),bs=active().filter(b=>b.wedding_date.star
 exp=total(S.x.filter(x=>x.spent_on.startsWith(yr))),wag=total(S.wp.filter(x=>x.paid_on.startsWith(yr))),cost=exp+wag;
 return ysel()+`<div class="kv2"><div><span>عدد الأعراس</span><b>${bs.length}</b></div><div><span>إجمالي المداخيل</span><b>${money(tot)}</b></div><div><span>المقبوض</span><b>${money(got)}</b></div><div><span>المتبقي للتحصيل</span><b class="warn">${money(tot-got)}</b></div>
 <div><span>المصاريف</span><b>${money(exp)}</b></div><div><span>أجور العمال</span><b>${money(wag)}</b></div>
-<div><span>الربح الحالي (المقبوض − التكاليف)</span><b>${money(got-cost)}</b></div><div><span>الربح المتوقع (المداخيل − التكاليف)</span><b>${money(tot-cost)}</b></div></div>`}
-
+<div><span>الربح الحالي (المقبوض − التكاليف)</span><b>${money(got-cost)}</b></div><div style="grid-column:span 2"><span>الربح (المقبوض − التكاليف)</span><b>${money(got-cost)}</b></div></div>`}
 function newB(date='',b=null){S.edit=b?b.id:null;
 modal(`<h2>${b?'تعديل الحجز':'حجز جديد'}</h2>${fld('تاريخ العرس','f_d','date',b?b.wedding_date:date)}${fld('اسم صاحب الحجز','f_n','text',b?esc(b.client_name):'')}${fld('الهاتف','f_p','tel',b?esc(b.phone||''):'','inputmode="tel"')}${fld('السعر الكلي (دج)','f_t','number',b?b.total_price:'',NUM)}${b?'':fld('العربون المدفوع (دج)','f_a','number','',NUM)}
 <label>ملاحظات<textarea id="f_o" rows="2">${b?esc(b.notes||''):''}</textarea></label>
