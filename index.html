@@ -53,7 +53,7 @@ h2{margin:0 0 4px}h3{margin:18px 0 4px;font-size:16px}
 </head>
 <body>
 <div id="app"></div><div id="md"></div><div id="ts"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script>
 const sb=supabase.createClient('https://fagvtwjelogunbstmkyi.supabase.co','sb_publishable_tjEoZxdsjqmsEcTkemN1eQ_fCW01DLO');
 const $=s=>document.querySelector(s);
@@ -82,7 +82,7 @@ if(!r.data.session)toast('تحقق من بريدك الإلكتروني لتأك
 
 async function load(){
 const [b,p]=await Promise.all([sb.from('bookings').select('*').order('wedding_date'),sb.from('payments').select('*').order('paid_on')]);
-if(b.error||p.error)return toast('تعذّر تحميل البيانات، تحقق من الاتصال');
+if(b.error||p.error){const e=b.error||p.error;toast('تعذّر تحميل البيانات: '+(e.message||'خطأ غير معروف'));render();return}
 S.b=b.data;S.p=p.data;render()}
 
 function render(){if(!S.user)return authView();
@@ -150,7 +150,7 @@ const r=await sb.from('bookings').update({status:'cancelled'}).eq('id',id);
 if(r.error)return toast('تعذّر إلغاء الحجز');
 closeM();toast('تم إلغاء الحجز');load()}
 
-sb.auth.onAuthStateChange((_e,s)=>{S.user=s?.user||null;S.user?load():render()});
+sb.auth.onAuthStateChange((_e,s)=>{S.user=s?.user||null;setTimeout(()=>S.user?load():render(),0)});
 </script>
 </body>
 </html>
