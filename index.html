@@ -203,3 +203,129 @@ sb.auth.onAuthStateChange((_e,s)=>{S.user=s?.user||null;setTimeout(()=>S.user?lo
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zafaf DZ | إدارة حجوزات قاعات الأفراح</title>
+<meta name="description" content="تطبيق عربي بسيط لأصحاب قاعات الحفلات: تقويم الحجوزات، العربون والأقساط، أجور العمال، المصاريف والربح.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--mut:#a3a3a3;--line:#2a2a2a;--red:#E5252A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-weight:700;font-size:20px;letter-spacing:.5px}
+.in{color:#fff;text-decoration:none;border:1px solid #444;padding:7px 16px;border-radius:99px;font-size:14px}
+.hero{text-align:center;padding:44px 0 30px}
+.hero h1{font-size:clamp(30px,8vw,50px);line-height:1.25;margin:0 0 16px}
+.hero p{color:var(--mut);font-size:17px;max-width:520px;margin:0 auto 26px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 28px;border-radius:14px;font:inherit;font-weight:700;text-decoration:none;border:1px solid #fff;color:#fff;transition:transform .12s}
+.btn.w{background:#fff;color:#000}
+.btn:active{transform:scale(.96)}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+.mock{margin:34px auto 0;max-width:340px;background:rgba(15,15,15,.92);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center}
+.mock b{display:block;margin-bottom:10px}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.mg i{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center;color:#cfcfcf}
+.mg i.r{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.mg i.e{border:0}
+.mock small{display:block;color:var(--mut);margin-top:10px}
+section{padding:36px 0}
+h2{font-size:clamp(24px,6vw,32px);text-align:center;margin:0 0 8px}
+.sub{color:var(--mut);text-align:center;margin:0 0 24px}
+.grid{display:grid;gap:12px}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}.grid.t{grid-template-columns:repeat(3,1fr)}}
+.card{background:rgba(15,15,15,.92);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.ic{font-size:24px;margin-bottom:6px}
+.num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.final{text-align:center;border:1px solid var(--line);border-radius:24px;padding:34px 20px;background:rgba(15,15,15,.92)}
+.final p{color:var(--mut);margin:0 0 20px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0 40px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="wrap">
+
+<div class="top"><div class="brand">✦ Zafaf DZ</div><a class="in" href="index.html">دخول</a></div>
+
+<div class="hero">
+<h1>أدِر قاعة الأفراح<br>بلا دفتر ورقي</h1>
+<p>سجّل الحجوزات والعربون وأجور العمال والمصاريف في مكان واحد من هاتفك، واعرف ربحك في أي وقت.</p>
+<div class="cta"><a class="btn w" href="index.html#signup">جرّب مجانًا</a><a class="btn" href="#features">اكتشف المزايا</a></div>
+<div class="note">بدون بطاقة بنكية · يعمل على الهاتف</div>
+<div class="mock"><b>تقويم الحجوزات</b><div class="mg" id="mg"></div><small>الأحمر = يوم محجوز</small></div>
+</div>
+
+<section>
+<h2>هل تعرف هذه المشاكل؟</h2>
+<p class="sub">الدفتر الورقي والواتساب لا يكفيان لإدارة قاعة.</p>
+<div class="grid t">
+<div class="card"><div class="ic">⚠️</div><h3>حجزان في يوم واحد</h3><p>التطبيق يمنع تسجيل يوم محجوز مرة ثانية.</p></div>
+<div class="card"><div class="ic">💸</div><h3>أين العربون؟</h3><p>اعرف المدفوع والمتبقي لكل عرس بنظرة واحدة.</p></div>
+<div class="card"><div class="ic">🧮</div><h3>كم ربحت هذه السنة؟</h3><p>الأجور والمصاريف تُحسب لك دون آلة حاسبة.</p></div>
+</div>
+</section>
+
+<section id="features">
+<h2>كل ما تحتاجه القاعة</h2>
+<p class="sub">بسيط وسريع، ومصمم بالعربية.</p>
+<div class="grid">
+<div class="card"><div class="ic">📅</div><h3>تقويم الحجوزات</h3><p>الأيام المحجوزة بالأحمر والمتاحة واضحة تمامًا.</p></div>
+<div class="card"><div class="ic">💰</div><h3>العربون والأقساط</h3><p>سجّل كل دفعة وتابع ما بقي على صاحب الحجز.</p></div>
+<div class="card"><div class="ic">✏️</div><h3>تعديل الحجز بسهولة</h3><p>غيّر التاريخ أو السعر أو الاسم في أي وقت.</p></div>
+<div class="card"><div class="ic">👷</div><h3>العمال وأجورهم</h3><p>دفعات كل عامل ومجموع ما دُفع له خلال السنة.</p></div>
+<div class="card"><div class="ic">🧾</div><h3>المصاريف</h3><p>الكهرباء والصيانة والتنظيف وغيرها في قائمة واحدة.</p></div>
+<div class="card"><div class="ic">📊</div><h3>الملخص السنوي</h3><p>عدد الأعراس والمداخيل والمقبوض والربح.</p></div>
+</div>
+</section>
+
+<section>
+<h2>ابدأ في دقائق</h2>
+<p class="sub">ثلاث خطوات فقط.</p>
+<div class="grid t">
+<div class="card"><span class="num">1</span><h3>أنشئ حسابك</h3><p>ببريدك الإلكتروني، مجانًا.</p></div>
+<div class="card"><span class="num">2</span><h3>أضف أول حجز</h3><p>التاريخ والسعر والعربون.</p></div>
+<div class="card"><span class="num">3</span><h3>تابع أموالك</h3><p>الدفعات والمصاريف والربح.</p></div>
+</div>
+</section>
+
+<section>
+<div class="final">
+<h2>جاهز لتنظيم قاعتك؟</h2>
+<p>جرّب Zafaf DZ الآن، ولا تحتاج إلى أي إعداد.</p>
+<a class="btn w" href="index.html#signup">جرّب مجانًا</a>
+</div>
+</section>
+
+<footer>© Zafaf DZ · كل قاعة ترى بياناتها فقط</footer>
+</div>
+
+<script>
+try{if(localStorage.getItem('sb-fagvtwjelogunbstmkyi-auth-token')&&!location.search.includes('preview'))location.replace('index.html')}catch(e){}
+(function(){const g=document.getElementById('mg'),B=[5,6,12,19,20,26,27];let h='';
+for(let i=0;i<2;i++)h+='<i class="e"></i>';
+for(let d=1;d<=30;d++)h+=`<i class="${B.includes(d)?'r':''}">${d}</i>`;g.innerHTML=h})();
+(function(){const c=document.getElementById('stars'),x=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h,st=[];
+function size(){const d=devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+st=Array.from({length:Math.round(w*h/6500)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+.3,v:Math.random()*.15+.03,p:Math.random()*6.28,s:Math.random()*.02+.005}))}
+function draw(){x.clearRect(0,0,w,h);for(const s of st){s.p+=s.s;s.y-=s.v;if(s.y<-2){s.y=h+2;s.x=Math.random()*w}
+x.globalAlpha=.35+.55*Math.abs(Math.sin(s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}
+if(!R)requestAnimationFrame(draw)}
+addEventListener('resize',size);size();draw()})();
+(function(){const o=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('on');o.unobserve(i.target)}}),{threshold:.15});
+document.querySelectorAll('.card,.final,section h2').forEach(el=>{el.classList.add('rv');o.observe(el)})})();
+</script>
+</body>
+</html>
