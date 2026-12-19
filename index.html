@@ -6,18 +6,17 @@
 <title>Zafaf DZ</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--mut:#9a9a9a;--line:#2a2a2a;--red:#E5252A;--bad:#ff5a5f}
+:root{--mut:#9a9a9a;--line:#2a2a2a;--red:#E5252A;--bad:#ff5a5f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:#fff;font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif}
+body{margin:0;background:#000;color:#fff;font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #app{position:relative;z-index:1;min-height:100vh}
-button{position:relative;overflow:hidden}
-a{color:#fff}
+button{position:relative;overflow:hidden}a{color:#fff}
 header{background:rgba(0,0,0,.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;z-index:5}
 header b{font-size:20px;letter-spacing:.5px}
 main{max-width:640px;margin:0 auto;padding:16px 14px 100px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;padding:14px 0;border:0;background:none;font:inherit;color:var(--mut);cursor:pointer;transition:color .2s}
+nav button{flex:1;padding:14px 0;border:0;background:none;font:inherit;font-size:13px;color:var(--mut);cursor:pointer;transition:color .2s}
 nav button.on{color:#fff;font-weight:700;box-shadow:inset 0 -3px #fff}
 .lnk{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 4px}
 input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#0f0f0f;margin:4px 0 12px;color:#fff;color-scheme:dark;transition:border-color .2s}
@@ -25,8 +24,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#fff}
 label{display:block;color:var(--mut);font-size:14px}
 .btn,.btn2,.btn3{display:block;width:100%;padding:13px;border-radius:12px;font:inherit;font-weight:700;margin-top:8px;cursor:pointer;border:1px solid #fff;transition:transform .12s,opacity .2s}
 .btn{background:#fff;color:#000}.btn2{background:transparent;color:#fff}.btn3{background:transparent;color:var(--bad);border-color:var(--bad)}
-.btn:active,.btn2:active,.btn3:active{transform:scale(.97)}
-.btn:disabled{opacity:.6}
+.btn:active,.btn2:active,.btn3:active{transform:scale(.97)}.btn:disabled{opacity:.6}
 .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.28);transform:scale(0);animation:rp .6s ease-out;pointer-events:none}
 .btn .rp{background:rgba(0,0,0,.22)}
 @keyframes rp{to{transform:scale(2.2);opacity:0}}
@@ -35,38 +33,28 @@ label{display:block;color:var(--mut);font-size:14px}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 .logo{font-size:40px;line-height:1;animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{opacity:.45}}
-.auth h1{margin:8px 0 0;font-size:36px;letter-spacing:1px}
-.auth p{color:var(--mut);margin:4px 0 22px}
+.auth h1{margin:8px 0 0;font-size:36px;letter-spacing:1px}.auth p{color:var(--mut);margin:4px 0 22px}
 .seg{display:flex;background:#0f0f0f;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
 .seg button{flex:1;padding:10px;border:0;border-radius:10px;background:none;color:var(--mut);font:inherit;cursor:pointer;transition:background .2s,color .2s}
 .seg button.on{background:#fff;color:#000;font-weight:700}
-.pwr{position:relative}
-.eye{position:absolute;top:4px;left:4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer}
+.pwr{position:relative}.eye{position:absolute;top:4px;left:4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer}
 .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mh b{font-size:18px}
-.g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.dn{text-align:center;color:var(--mut);font-size:13px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dn{text-align:center;color:var(--mut);font-size:13px}
 .day{aspect-ratio:1;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;font:inherit;cursor:pointer;color:#fff;transition:transform .1s}
-.day:active{transform:scale(.92)}
-.day.bk{background:var(--red);border-color:var(--red);font-weight:700}
-.day.td{outline:2px solid #fff;outline-offset:1px}
+.day:active{transform:scale(.92)}.day.bk{background:var(--red);border-color:var(--red);font-weight:700}.day.td{outline:2px solid #fff;outline-offset:1px}
 .lg{display:flex;gap:16px;margin:14px 0;font-size:14px;color:var(--mut)}
-.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;border:1px solid #555}
-.lg i.b{background:var(--red);border-color:var(--red)}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px;border:1px solid #555}.lg i.b{background:var(--red);border-color:var(--red)}
 .item{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(15,15,15,.92);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;cursor:pointer;transition:border-color .2s}
-.item:active{border-color:#fff}
-.item small{display:block;color:var(--mut)}
+.item:active{border-color:#fff}.item small{display:block;color:var(--mut)}
 .tag{font-size:13px;padding:2px 10px;border-radius:99px;white-space:nowrap}
 .tag.warn{background:#2a1212;color:#ff8a8a}.tag.ok{background:#1c1c1c;color:#fff;border:1px solid #333}
-.kv,.kv2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.kv2{grid-template-columns:1fr 1fr}
-.kv>div,.kv2>div{background:#161616;border-radius:12px;padding:10px}
-.kv2>div{background:rgba(15,15,15,.92);border:1px solid var(--line)}
-.kv span,.kv2 span{display:block;color:var(--mut);font-size:13px}.kv b{font-size:15px}.kv2 b{font-size:20px}
+.kv,.kv2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.kv2{grid-template-columns:1fr 1fr}
+.kv>div,.kv2>div{background:#161616;border-radius:12px;padding:10px}.kv2>div{background:rgba(15,15,15,.92);border:1px solid var(--line)}
+.kv span,.kv2 span{display:block;color:var(--mut);font-size:13px}.kv b{font-size:15px}.kv2 b{font-size:18px}
 .warn{color:#ff8a8a}.mut{color:var(--mut)}
 .pay{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
 h2{margin:0 0 4px}h3{margin:18px 0 4px;font-size:16px}
-#md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;align-items:flex-end;justify-content:center}
-#md.open{display:flex}
+#md{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:20;align-items:flex-end;justify-content:center}#md.open{display:flex}
 .sheet{background:#0c0c0c;border:1px solid var(--line);border-bottom:0;color:#fff;width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;animation:sheet .25s ease}
 @keyframes sheet{from{transform:translateY(30px);opacity:0}}
 #ts{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:12px;z-index:30;display:none;max-width:90%;font-weight:500}
@@ -79,98 +67,138 @@ h2{margin:0 0 4px}h3{margin:18px 0 4px;font-size:16px}
 <script>
 const sb=supabase.createClient('https://fagvtwjelogunbstmkyi.supabase.co','sb_publishable_tjEoZxdsjqmsEcTkemN1eQ_fCW01DLO');
 const $=s=>document.querySelector(s);
-const S={user:null,b:[],p:[],m:new Date(),tab:'cal',year:new Date().getFullYear(),signup:false};
-const pad=n=>String(n).padStart(2,'0');
-const iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const S={user:null,b:[],p:[],w:[],wp:[],x:[],m:new Date(),tab:'cal',year:new Date().getFullYear(),signup:false,edit:null};
+const pad=n=>String(n).padStart(2,'0'),iso=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
+const today=()=>{const d=new Date();return iso(d.getFullYear(),d.getMonth(),d.getDate())};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Math.round(n).toLocaleString('fr-FR')+' دج';
 const fdate=d=>new Date(d+'T00:00').toLocaleDateString('ar-DZ-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const paid=id=>S.p.filter(x=>x.booking_id===id).reduce((a,x)=>a+Number(x.amount),0);
+const total=a=>a.reduce((s,x)=>s+Number(x.amount),0);
+const paid=id=>total(S.p.filter(x=>x.booking_id===id));
 const active=()=>S.b.filter(x=>x.status==='confirmed');
+const CATS=['كهرباء وماء','صيانة','تنظيف','تجهيزات وديكور','ضرائب ورسوم','أخرى'];
+const fld=(l,id,t='text',v='',x='')=>`<label>${l}<input id="${id}" type="${t}" value="${v}" ${x}></label>`;
+const NUM='inputmode="numeric"';
+const prow=(l,a)=>`<div class="pay"><span>${l}</span><b>${money(a)}</b></div>`;
 let tt;function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',6000)}
 function modal(h){$('#md').innerHTML=`<div class="sheet">${h}</div>`;$('#md').className='open'}
 function closeM(){$('#md').className=''}
 $('#md').addEventListener('click',e=>{if(e.target.id==='md')closeM()});
 
-function authView(){$('#app').innerHTML=`<div class="auth"><h1>Zafaf DZ</h1><p>إدارة حجوزات قاعة الحفلات</p>
-<input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email"><input id="pw" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)">
-<button class="btn" onclick="doAuth()">${S.signup?'إنشاء حساب':'دخول'}</button>
-<a href="#" onclick="S.signup=!S.signup;authView();return false">${S.signup?'لدي حساب بالفعل':'إنشاء حساب جديد'}</a></div>`}
-async function doAuth(){const email=$('#em').value.trim(),password=$('#pw').value;
+(function(){const c=document.createElement('canvas');c.id='stars';document.body.prepend(c);
+const x=c.getContext('2d'),R=matchMedia('(prefers-reduced-motion:reduce)').matches;let w,h,st=[];
+function size(){const d=devicePixelRatio||1;w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+st=Array.from({length:Math.round(w*h/6500)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.2+.3,v:Math.random()*.15+.03,p:Math.random()*6.28,s:Math.random()*.02+.005}))}
+function draw(){x.clearRect(0,0,w,h);for(const s of st){s.p+=s.s;s.y-=s.v;if(s.y<-2){s.y=h+2;s.x=Math.random()*w}
+x.globalAlpha=.35+.55*Math.abs(Math.sin(s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}
+if(!R)requestAnimationFrame(draw)}
+addEventListener('resize',size);size();draw()})();
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.item');if(!b)return;
+const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),p=document.createElement('span');p.className='rp';
+p.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(p);setTimeout(()=>p.remove(),600)});
+
+function authView(){const su=S.signup;$('#app').innerHTML=`<div class="auth"><div class="logo">✦</div><h1>Zafaf DZ</h1><p>أدر حجوزات قاعتك بكل سهولة</p>
+<div class="seg"><button class="${su?'':'on'}" onclick="setMode(false)">دخول</button><button class="${su?'on':''}" onclick="setMode(true)">حساب جديد</button></div>
+<input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+<div class="pwr"><input id="pw" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="${su?'new-password':'current-password'}"><button class="eye" type="button" onclick="const i=$('#pw');i.type=i.type==='password'?'text':'password'">👁</button></div>
+<button id="go" class="btn" onclick="doAuth()">${su?'إنشاء الحساب':'دخول'}</button></div>`;
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth()})}
+function setMode(v){const e=$('#em').value;S.signup=v;authView();$('#em').value=e}
+async function doAuth(){const email=$('#em').value.trim(),password=$('#pw').value,b=$('#go');
 if(!email||password.length<6)return toast('أدخل البريد وكلمة مرور من 6 أحرف على الأقل');
+const t=b.textContent;b.disabled=true;b.textContent='جارٍ المعالجة…';
 const r=S.signup?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+b.disabled=false;b.textContent=t;
 if(r.error)return toast(r.error.message.includes('Invalid')?'البريد أو كلمة المرور غير صحيحة':'تعذّر الدخول: '+r.error.message);
 if(!r.data.session)toast('تحقق من بريدك الإلكتروني لتأكيد الحساب')}
 
-async function load(){
-const [b,p]=await Promise.all([sb.from('bookings').select('*').order('wedding_date'),sb.from('payments').select('*').order('paid_on')]);
-if(b.error||p.error){const e=b.error||p.error;toast('تعذّر تحميل البيانات: '+(e.message||'خطأ غير معروف'));render();return}
-S.b=b.data;S.p=p.data;render()}
-
+async function load(){const q=(t,o)=>sb.from(t).select('*').order(o);
+const R=await Promise.all([q('bookings','wedding_date'),q('payments','paid_on'),q('workers','created_at'),q('worker_payments','paid_on'),q('expenses','spent_on')]);
+const e=R[0].error||R[1].error;if(e){toast('تعذّر تحميل البيانات: '+e.message);return render()}
+S.b=R[0].data;S.p=R[1].data;[S.w,S.wp,S.x]=R.slice(2).map(r=>r.data||[]);render()}
 function render(){if(!S.user)return authView();
-$('#app').innerHTML=`<header><b>Zafaf DZ</b><button class="lnk" onclick="sb.auth.signOut()">خروج</button></header>
-<main>${S.tab==='cal'?cal():S.tab==='list'?list():sum()}</main>
-<nav>${[['cal','التقويم'],['list','الحجوزات'],['sum','الملخص']].map(([k,t])=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';render()">${t}</button>`).join('')}</nav>`}
+const T=[['cal','التقويم'],['list','الحجوزات'],['wk','العمال'],['ex','المصاريف'],['sum','الملخص']],V={cal,list,wk,ex,sum};
+$('#app').innerHTML=`<header><b>Zafaf DZ</b><button class="lnk" onclick="sb.auth.signOut()">خروج</button></header><main>${V[S.tab]()}</main>
+<nav>${T.map(([k,t])=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';render()">${t}</button>`).join('')}</nav>`}
 
 function mv(n){S.m=new Date(S.m.getFullYear(),S.m.getMonth()+n,1);render()}
-function cal(){const y=S.m.getFullYear(),m=S.m.getMonth(),first=(new Date(y,m,1).getDay()+1)%7,days=new Date(y,m+1,0).getDate();
-const map={};active().forEach(b=>map[b.wedding_date]=b);
-const now=new Date(),today=iso(now.getFullYear(),now.getMonth(),now.getDate());
-let c='';for(let i=0;i<first;i++)c+='<i></i>';
-for(let d=1;d<=days;d++){const k=iso(y,m,d),b=map[k];
-c+=`<button class="day ${b?'bk':''} ${k===today?'td':''}" onclick="${b?`showB('${b.id}')`:`newB('${k}')`}">${d}</button>`}
+function cal(){const y=S.m.getFullYear(),m=S.m.getMonth(),first=(new Date(y,m,1).getDay()+1)%7,days=new Date(y,m+1,0).getDate(),map={};
+active().forEach(b=>map[b.wedding_date]=b);const td=today();let c='';for(let i=0;i<first;i++)c+='<i></i>';
+for(let d=1;d<=days;d++){const k=iso(y,m,d),b=map[k];c+=`<button class="day ${b?'bk':''} ${k===td?'td':''}" onclick="${b?`showB('${b.id}')`:`newB('${k}')`}">${d}</button>`}
 const n=active().filter(b=>b.wedding_date.startsWith(`${y}-${pad(m+1)}`)).length;
 return `<div class="mh"><button class="lnk" onclick="mv(-1)">السابق</button><b>${S.m.toLocaleDateString('ar-DZ-u-nu-latn',{month:'long',year:'numeric'})}</b><button class="lnk" onclick="mv(1)">التالي</button></div>
 <div class="g">${['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'].map(x=>`<div class="dn">${x}</div>`).join('')}${c}</div>
-<div class="lg"><span><i class="b"></i>محجوز</span><span><i></i>متاح</span><span>${n} حجز هذا الشهر</span></div>
-<button class="btn" onclick="newB()">+ حجز جديد</button>`}
-
-function years(){const s=new Set([new Date().getFullYear(),S.year]);S.b.forEach(b=>s.add(+b.wedding_date.slice(0,4)));return [...s].sort()}
-function ysel(){return `<select onchange="S.year=+this.value;render()">${years().map(y=>`<option ${y===S.year?'selected':''}>${y}</option>`).join('')}</select>`}
-
+<div class="lg"><span><i class="b"></i>محجوز</span><span><i></i>متاح</span><span>${n} حجز هذا الشهر</span></div><button class="btn" onclick="newB()">+ حجز جديد</button>`}
+function ysel(){const s=new Set([new Date().getFullYear(),S.year]);S.b.forEach(b=>s.add(+b.wedding_date.slice(0,4)));
+return `<select onchange="S.year=+this.value;render()">${[...s].sort().map(y=>`<option ${y===S.year?'selected':''}>${y}</option>`).join('')}</select>`}
 function list(){const bs=active().filter(b=>b.wedding_date.startsWith(String(S.year)));
 return ysel()+`<button class="btn" onclick="newB()">+ حجز جديد</button>`+(bs.length?bs.map(b=>{const r=b.total_price-paid(b.id);
-return `<div class="item" onclick="showB('${b.id}')"><div><b>${esc(b.client_name)}</b><small>${fdate(b.wedding_date)}</small></div><span class="tag ${r>0?'warn':'ok'}">${r>0?'متبقي '+money(r):'مدفوع بالكامل'}</span></div>`}).join(''):'<p class="mut">لا توجد حجوزات في هذه السنة. اضغط «حجز جديد» لإضافة أول حجز.</p>')}
+return `<div class="item" onclick="showB('${b.id}')"><div><b>${esc(b.client_name)}</b><small>${fdate(b.wedding_date)}</small></div><span class="tag ${r>0?'warn':'ok'}">${r>0?'متبقي '+money(r):'مدفوع بالكامل'}</span></div>`}).join(''):'<p class="mut">لا توجد حجوزات في هذه السنة.</p>')}
+function sum(){const yr=String(S.year),bs=active().filter(b=>b.wedding_date.startsWith(yr)),tot=total(bs.map(b=>({amount:b.total_price}))),got=bs.reduce((a,b)=>a+paid(b.id),0),
+exp=total(S.x.filter(x=>x.spent_on.startsWith(yr))),wag=total(S.wp.filter(x=>x.paid_on.startsWith(yr))),cost=exp+wag;
+return ysel()+`<div class="kv2"><div><span>عدد الأعراس</span><b>${bs.length}</b></div><div><span>إجمالي المداخيل</span><b>${money(tot)}</b></div><div><span>المقبوض</span><b>${money(got)}</b></div><div><span>المتبقي للتحصيل</span><b class="warn">${money(tot-got)}</b></div>
+<div><span>المصاريف</span><b>${money(exp)}</b></div><div><span>أجور العمال</span><b>${money(wag)}</b></div>
+<div><span>الربح الحالي (المقبوض − التكاليف)</span><b>${money(got-cost)}</b></div><div><span>الربح المتوقع (المداخيل − التكاليف)</span><b>${money(tot-cost)}</b></div></div>`}
 
-function sum(){const bs=active().filter(b=>b.wedding_date.startsWith(String(S.year))),tot=bs.reduce((a,b)=>a+Number(b.total_price),0),got=bs.reduce((a,b)=>a+paid(b.id),0);
-return ysel()+`<div class="kv2"><div><span>عدد الأعراس</span><b>${bs.length}</b></div><div><span>إجمالي المداخيل</span><b>${money(tot)}</b></div><div><span>المقبوض</span><b>${money(got)}</b></div><div><span>المتبقي للتحصيل</span><b class="warn">${money(tot-got)}</b></div></div>`}
-
-function newB(date=''){modal(`<h2>حجز جديد</h2>
-<label>تاريخ العرس<input id="f_d" type="date" value="${date}"></label>
-<label>اسم صاحب الحجز<input id="f_n"></label>
-<label>الهاتف<input id="f_p" type="tel" inputmode="tel"></label>
-<label>السعر الكلي (دج)<input id="f_t" type="number" inputmode="numeric"></label>
-<label>العربون المدفوع (دج)<input id="f_a" type="number" inputmode="numeric"></label>
-<label>ملاحظات<textarea id="f_o" rows="2"></textarea></label>
-<button class="btn" onclick="saveB()">حفظ الحجز</button><button class="btn2" onclick="closeM()">إلغاء</button>`)}
+function newB(date='',b=null){S.edit=b?b.id:null;
+modal(`<h2>${b?'تعديل الحجز':'حجز جديد'}</h2>${fld('تاريخ العرس','f_d','date',b?b.wedding_date:date)}${fld('اسم صاحب الحجز','f_n','text',b?esc(b.client_name):'')}${fld('الهاتف','f_p','tel',b?esc(b.phone||''):'','inputmode="tel"')}${fld('السعر الكلي (دج)','f_t','number',b?b.total_price:'',NUM)}${b?'':fld('العربون المدفوع (دج)','f_a','number','',NUM)}
+<label>ملاحظات<textarea id="f_o" rows="2">${b?esc(b.notes||''):''}</textarea></label>
+<button class="btn" onclick="saveB()">${b?'حفظ التعديل':'حفظ الحجز'}</button><button class="btn2" onclick="closeM()">إلغاء</button>`)}
 async function saveB(){const wedding_date=$('#f_d').value,client_name=$('#f_n').value.trim();
 if(!wedding_date||!client_name)return toast('أدخل تاريخ العرس واسم صاحب الحجز');
-const total=+$('#f_t').value||0,dep=+$('#f_a').value||0;
-if(dep>total)return toast('العربون أكبر من السعر الكلي');
-const {data,error}=await sb.from('bookings').insert({wedding_date,client_name,phone:$('#f_p').value.trim()||null,total_price:total,notes:$('#f_o').value.trim()||null}).select().single();
+const tp=+$('#f_t').value||0,dep=$('#f_a')?+$('#f_a').value||0:0,row={wedding_date,client_name,phone:$('#f_p').value.trim()||null,total_price:tp,notes:$('#f_o').value.trim()||null};
+if(S.edit){if(tp<paid(S.edit))return toast('السعر الكلي أقل من المبلغ المدفوع');
+const u=await sb.from('bookings').update(row).eq('id',S.edit);
+if(u.error)return toast(u.error.code==='23505'?'هذا التاريخ محجوز مسبقًا':'تعذّر حفظ التعديل: '+u.error.message);
+S.edit=null;closeM();toast('تم حفظ التعديل');return load()}
+if(dep>tp)return toast('العربون أكبر من السعر الكلي');
+const {data,error}=await sb.from('bookings').insert(row).select().single();
 if(error)return toast(error.code==='23505'?'هذا التاريخ محجوز مسبقًا':'تعذّر حفظ الحجز: '+error.message);
 if(dep>0){const r=await sb.from('payments').insert({booking_id:data.id,amount:dep,kind:'deposit'});if(r.error)toast('حُفظ الحجز لكن تعذّر حفظ العربون: '+r.error.message)}
 closeM();toast('تم حفظ الحجز');load()}
-
-function showB(id){const b=S.b.find(x=>x.id===id),ps=S.p.filter(x=>x.booking_id===id),pd=paid(id),rest=b.total_price-pd,K={deposit:'عربون',installment:'قسط',final:'تسوية'};
+function editB(id){newB('',S.b.find(x=>x.id===id))}
+function showB(id){const b=S.b.find(x=>x.id===id),ps=S.p.filter(x=>x.booking_id===id),pd=total(ps),rest=b.total_price-pd,K={deposit:'عربون',installment:'قسط',final:'تسوية'};
 modal(`<h2>${esc(b.client_name)}</h2><p class="mut">${fdate(b.wedding_date)}${b.phone?` — <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a>`:''}</p>
 <div class="kv"><div><span>السعر الكلي</span><b>${money(b.total_price)}</b></div><div><span>المدفوع</span><b>${money(pd)}</b></div><div><span>المتبقي</span><b class="${rest>0?'warn':''}">${money(rest)}</b></div></div>
-${b.notes?`<p>${esc(b.notes)}</p>`:''}
-<h3>الدفعات</h3>${ps.length?ps.map(x=>`<div class="pay"><span>${K[x.kind]} — ${fdate(x.paid_on)}</span><b>${money(x.amount)}</b></div>`).join(''):'<p class="mut">لا توجد دفعات بعد.</p>'}
+${b.notes?`<p>${esc(b.notes)}</p>`:''}<h3>الدفعات</h3>${ps.length?ps.map(x=>prow(K[x.kind]+' — '+fdate(x.paid_on),x.amount)).join(''):'<p class="mut">لا توجد دفعات بعد.</p>'}
 <h3>إضافة دفعة</h3><div class="row"><input id="pa" type="number" inputmode="numeric" placeholder="المبلغ"><select id="pk"><option value="installment">قسط</option><option value="final">تسوية</option><option value="deposit">عربون</option></select></div>
-<button class="btn" onclick="addP('${id}')">حفظ الدفعة</button>
-<button class="btn3" onclick="cancelB('${id}')">إلغاء الحجز وتحرير التاريخ</button>
-<button class="btn2" onclick="closeM()">إغلاق</button>`)}
+<button class="btn" onclick="addP('${id}')">حفظ الدفعة</button><button class="btn2" onclick="editB('${id}')">تعديل الحجز</button><button class="btn3" onclick="cancelB('${id}')">إلغاء الحجز وتحرير التاريخ</button><button class="btn2" onclick="closeM()">إغلاق</button>`)}
 async function addP(id){const b=S.b.find(x=>x.id===id),amount=+$('#pa').value;
-if(!(amount>0))return toast('أدخل مبلغًا صحيحًا');
-if(amount>b.total_price-paid(id))return toast('المبلغ أكبر من المتبقي');
+if(!(amount>0))return toast('أدخل مبلغًا صحيحًا');if(amount>b.total_price-paid(id))return toast('المبلغ أكبر من المتبقي');
 const r=await sb.from('payments').insert({booking_id:id,amount,kind:$('#pk').value});
-if(r.error)return toast('تعذّر حفظ الدفعة: '+r.error.message);
-await load();toast('تم حفظ الدفعة');showB(id)}
+if(r.error)return toast('تعذّر حفظ الدفعة: '+r.error.message);await load();toast('تم حفظ الدفعة');showB(id)}
 async function cancelB(id){if(!confirm('هل تريد إلغاء هذا الحجز وتحرير التاريخ؟'))return;
 const r=await sb.from('bookings').update({status:'cancelled'}).eq('id',id);
-if(r.error)return toast('تعذّر إلغاء الحجز');
-closeM();toast('تم إلغاء الحجز');load()}
+if(r.error)return toast('تعذّر إلغاء الحجز: '+r.error.message);closeM();toast('تم إلغاء الحجز');load()}
+
+function wk(){const yr=String(S.year);
+return ysel()+`<button class="btn" onclick="newW()">+ عامل جديد</button><p class="mut">مجموع الأجور في ${yr}: <b>${money(total(S.wp.filter(x=>x.paid_on.startsWith(yr))))}</b></p>`+(S.w.length?S.w.map(w=>
+`<div class="item" onclick="showW('${w.id}')"><div><b>${esc(w.name)}</b><small>${esc(w.role||'')}</small></div><span class="tag ok">${money(total(S.wp.filter(x=>x.worker_id===w.id&&x.paid_on.startsWith(yr))))}</span></div>`).join(''):'<p class="mut">لا يوجد عمال بعد. اضغط «عامل جديد» لإضافة أول عامل.</p>')}
+function newW(){modal(`<h2>عامل جديد</h2>${fld('الاسم','w_n')}${fld('الوظيفة (اختياري)','w_r')}${fld('الأجر المعتاد (دج)','w_w','number','',NUM)}<button class="btn" onclick="saveW()">حفظ العامل</button><button class="btn2" onclick="closeM()">إلغاء</button>`)}
+async function saveW(){const name=$('#w_n').value.trim();if(!name)return toast('أدخل اسم العامل');
+const r=await sb.from('workers').insert({name,role:$('#w_r').value.trim()||null,wage:+$('#w_w').value||0});
+if(r.error)return toast('تعذّر الحفظ: '+r.error.message);closeM();toast('تمت إضافة العامل');load()}
+function showW(id){const w=S.w.find(x=>x.id===id),ps=S.wp.filter(x=>x.worker_id===id).sort((a,b)=>b.paid_on.localeCompare(a.paid_on));
+modal(`<h2>${esc(w.name)}</h2><p class="mut">${esc(w.role||'')}${w.wage?` — الأجر المعتاد ${money(w.wage)}`:''}</p>
+<div class="kv2"><div><span>مجموع ما دُفع له</span><b>${money(total(ps))}</b></div><div><span>عدد الدفعات</span><b>${ps.length}</b></div></div>
+<h3>الدفعات</h3>${ps.length?ps.map(x=>prow(fdate(x.paid_on)+(x.note?' — '+esc(x.note):''),x.amount)).join(''):'<p class="mut">لا توجد دفعات بعد.</p>'}
+<h3>تسجيل أجر مدفوع</h3>${fld('المبلغ (دج)','wp_a','number',w.wage||'',NUM)}${fld('التاريخ','wp_d','date',today())}${fld('ملاحظة (اختياري)','wp_n')}
+<button class="btn" onclick="payW('${id}')">حفظ الدفعة</button><button class="btn3" onclick="delW('${id}')">حذف العامل</button><button class="btn2" onclick="closeM()">إغلاق</button>`)}
+async function payW(id){const amount=+$('#wp_a').value,paid_on=$('#wp_d').value;if(!(amount>0)||!paid_on)return toast('أدخل المبلغ والتاريخ');
+const r=await sb.from('worker_payments').insert({worker_id:id,amount,paid_on,note:$('#wp_n').value.trim()||null});
+if(r.error)return toast('تعذّر الحفظ: '+r.error.message);await load();toast('تم تسجيل الدفعة');showW(id)}
+async function delW(id){if(!confirm('حذف هذا العامل وكل دفعاته؟'))return;const r=await sb.from('workers').delete().eq('id',id);
+if(r.error)return toast('تعذّر الحذف: '+r.error.message);closeM();toast('تم الحذف');load()}
+
+function ex(){const yr=String(S.year),xs=S.x.filter(x=>x.spent_on.startsWith(yr)).sort((a,b)=>b.spent_on.localeCompare(a.spent_on));
+return ysel()+`<button class="btn" onclick="newX()">+ مصروف جديد</button><p class="mut">مجموع المصاريف في ${yr}: <b>${money(total(xs))}</b></p>`+(xs.length?xs.map(x=>
+`<div class="item"><div><b>${esc(x.category)}</b><small>${fdate(x.spent_on)}${x.note?' — '+esc(x.note):''}</small></div><div style="text-align:end"><b>${money(x.amount)}</b><br><button class="lnk" style="color:var(--bad);font-size:13px" onclick="delX('${x.id}')">حذف</button></div></div>`).join(''):'<p class="mut">لا توجد مصاريف في هذه السنة.</p>')}
+function newX(){modal(`<h2>مصروف جديد</h2><label>النوع<select id="x_c">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>${fld('المبلغ (دج)','x_a','number','',NUM)}${fld('التاريخ','x_d','date',today())}${fld('ملاحظة (اختياري)','x_n')}<button class="btn" onclick="saveX()">حفظ المصروف</button><button class="btn2" onclick="closeM()">إلغاء</button>`)}
+async function saveX(){const amount=+$('#x_a').value,spent_on=$('#x_d').value;if(!(amount>0)||!spent_on)return toast('أدخل المبلغ والتاريخ');
+const r=await sb.from('expenses').insert({category:$('#x_c').value,amount,spent_on,note:$('#x_n').value.trim()||null});
+if(r.error)return toast('تعذّر الحفظ: '+r.error.message);closeM();toast('تم حفظ المصروف');load()}
+async function delX(id){if(!confirm('حذف هذا المصروف؟'))return;const r=await sb.from('expenses').delete().eq('id',id);
+if(r.error)return toast('تعذّر الحذف: '+r.error.message);toast('تم الحذف');load()}
 
 sb.auth.onAuthStateChange((_e,s)=>{S.user=s?.user||null;setTimeout(()=>S.user?load():render(),0)});
 </script>
